@@ -1,0 +1,8 @@
+{
+  "name": "jaibhim-constitution",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Jai Bhim - Welcome to Indian Constitution. Voice Q&A on the Constitution of India.",
+  "author": "nk_writer",
+  "engines": { "node": ">=18" }
+}

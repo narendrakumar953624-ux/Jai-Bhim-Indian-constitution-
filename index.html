@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jai Bhim | Welcome to Indian Constitution</title>
+<meta name="description" content="Jai Bhim - Welcome to Indian Constitution. Bharat ke Samvidhan ke baare mein bolkar ya likhkar poochhiye aur jawab sunie. Created by nk_writer.">
+<meta name="author" content="nk_writer">
+<meta name="theme-color" content="#0b2a6f">
+<meta property="og:title" content="Jai Bhim | Welcome to Indian Constitution">
+<meta property="og:description" content="Samvidhan ke Articles, adhikar aur sanshodhan, bolkar poochhiye aur sunie.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b2a6f'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='white' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='4' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Tiro+Devanagari+Hindi&display=swap">
+<style>
+:root {
+  --blue-900: #071b4a;
+  --blue-800: #0b2a6f;
+  --blue-600: #1d4bb8;
+  --gold: #f2b705;
+  --bg: #eef1f8;
+  --surface: #ffffff;
+  --ink: #0f1a3a;
+  --muted: #55607f;
+  --line: #d6dcee;
+  --bubble-user: #0b2a6f;
+  --bubble-user-ink: #ffffff;
+  --field: #f6f8fd;
+  --font-display: "Tiro Devanagari Hindi", "Noto Serif Devanagari", Georgia, serif;
+  --font-body: "Mukta", "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #070d20; --surface: #101a38; --ink: #e8ecf8; --muted: #9aa5c8;
+    --line: #25305a; --bubble-user: #2c58d1; --field: #0b1330;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 17px; line-height: 1.6;
+  min-height: 100dvh; display: flex; flex-direction: column;
+}
+.wrap { width: 100%; max-width: 760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+
+/* top bar + hero */
+.hero { background: linear-gradient(160deg, var(--blue-900), var(--blue-800) 60%, var(--blue-600)); color: #fff; padding-top: env(safe-area-inset-top); }
+.bar { display: flex; align-items: center; gap: 10px; padding-block: 14px; }
+.bar svg { width: 30px; height: 30px; flex: none; }
+.bar span { font-weight: 600; letter-spacing: 0.04em; font-size: 0.95rem; opacity: 0.92; }
+.hero-body { padding-block: 22px 56px; }
+.eyebrow { text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.74rem; color: var(--gold); font-weight: 600; margin: 0 0 8px; }
+h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.6rem, 10vw, 4rem); line-height: 1.05; margin: 0; }
+.welcome { font-family: var(--font-display); font-size: clamp(1.25rem, 4.6vw, 1.7rem); margin: 8px 0 0; }
+.tag { margin: 14px 0 0; max-width: 34em; color: #cdd8f5; font-size: 1rem; }
+
+/* chat card */
+main { flex: 1; }
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+  margin-top: -34px; box-shadow: 0 18px 40px -22px rgba(7, 27, 74, 0.55);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.log { height: clamp(300px, 50dvh, 520px); overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; scroll-behavior: smooth; }
+.hello p { margin: 0 0 12px; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font: inherit; font-size: 0.93rem; color: var(--ink); background: var(--field); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; cursor: pointer; text-align: left; }
+.chip:hover { border-color: var(--blue-600); }
+.msg { max-width: 90%; padding: 10px 14px; border-radius: 16px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.msg.user { align-self: flex-end; background: var(--bubble-user); color: var(--bubble-user-ink); border-bottom-right-radius: 5px; }
+.msg.bot { align-self: flex-start; background: var(--field); border: 1px solid var(--line); border-bottom-left-radius: 5px; }
+.msg.err { border-color: #c9650a; color: var(--muted); }
+.msg .replay { margin-top: 6px; font: inherit; font-size: 0.82rem; color: var(--blue-600); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+@media (prefers-color-scheme: dark) { .msg .replay { color: #8fb0ff; } }
+.dots { display: inline-flex; gap: 5px; align-items: center; height: 1.4em; }
+.dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); animation: blink 1.2s infinite ease-in-out; }
+.dots i:nth-child(2) { animation-delay: 0.15s; } .dots i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes blink { 0%, 80%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
+
+.composer { border-top: 1px solid var(--line); padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.row { display: flex; gap: 8px; align-items: center; }
+.field { flex: 1; min-width: 0; font: inherit; color: var(--ink); background: var(--field); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+.field::placeholder { color: var(--muted); }
+.field:focus-visible, button:focus-visible, select:focus-visible { outline: 2px solid var(--blue-600); outline-offset: 2px; }
+.btn { flex: none; border: 0; border-radius: 50%; cursor: pointer; display: grid; place-items: center; color: #fff; background: var(--blue-800); width: 48px; height: 48px; }
+.btn.mic { width: 56px; height: 56px; background: var(--blue-600); }
+.btn.mic.live { background: #c9650a; animation: pulse 1.4s infinite; }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(201, 101, 10, 0.5); } 50% { box-shadow: 0 0 0 10px rgba(201, 101, 10, 0); } }
+.opts { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; font-size: 0.88rem; color: var(--muted); }
+.opts label { display: inline-flex; gap: 6px; align-items: center; }
+select { font: inherit; font-size: 0.88rem; color: var(--ink); background: var(--field); border: 1px solid var(--line); border-radius: 8px; padding: 2px 6px; }
+.status { margin: 0; font-size: 0.85rem; color: var(--muted); min-height: 1.3em; }
+.linkbtn { font: inherit; font-size: 0.88rem; color: var(--blue-600); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+
+footer { padding-block: 26px calc(22px + env(safe-area-inset-bottom)); color: var(--muted); font-size: 0.85rem; text-align: center; }
+footer p { margin: 4px 0; }
+footer a { color: inherit; }
+.credit { color: var(--ink); font-weight: 600; letter-spacing: 0.02em; }
+@media (prefers-reduced-motion: reduce) { .btn.mic.live, .dots i { animation: none; } .log { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="bar">
+      <svg id="chakra" viewBox="0 0 64 64" aria-hidden="true"></svg>
+      <span>INDIAN CONSTITUTION</span>
+    </div>
+    <div class="hero-body">
+      <p class="eyebrow">संविधान सबके लिए</p>
+      <h1>Jai Bhim</h1>
+      <p class="welcome">Welcome to Indian Constitution</p>
+      <p class="tag">अनुच्छेद, मौलिक अधिकार, संशोधन और मशहूर मुकदमे। बोलकर पूछिए, जवाब सुनिए।</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card" aria-label="Samvidhan se sawal poochhiye">
+    <div class="log" id="log" aria-live="polite">
+      <div class="hello" id="hello">
+        <p>कोई भी सवाल पूछिए, या नीचे से चुनिए।</p>
+        <div class="chips" id="chips"></div>
+      </div>
+    </div>
+    <form class="composer" id="form" autocomplete="off">
+      <div class="row">
+        <button type="button" class="btn mic" id="mic" aria-label="बोलना शुरू करें" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+        </button>
+        <input class="field" id="q" type="text" maxlength="400" placeholder="अपना सवाल यहाँ लिखिए या बोलिए" enterkeyhint="send" aria-label="आपका सवाल">
+        <button type="submit" class="btn" id="send" aria-label="भेजें">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+      <div class="opts">
+        <label><input type="checkbox" id="speak" checked> जवाब बोलकर सुनाओ</label>
+        <label id="langWrap" hidden>बोलने की भाषा
+          <select id="lang"><option value="hi-IN">हिन्दी</option><option value="en-IN">English</option></select>
+        </label>
+        <button type="button" class="linkbtn" id="stopSpeak" hidden>आवाज़ बंद करें</button>
+      </div>
+      <p class="status" id="status" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p class="credit">Created by nk_writer</p>
+  <p>यह ऐप सिर्फ़ जानकारी के लिए है, कानूनी सलाह नहीं। आधिकारिक पाठ के लिए <a href="https://legislative.gov.in/constitution-of-india/" target="_blank" rel="noopener">legislative.gov.in</a> देखिए।</p>
+</footer>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var log = $("log"), hello = $("hello"), chips = $("chips"), form = $("form"), q = $("q");
+  var mic = $("mic"), send = $("send"), speakChk = $("speak"), stopSpeak = $("stopSpeak");
+  var langWrap = $("langWrap"), langSel = $("lang"), statusEl = $("status");
+  var turns = [], busy = false, listening = false, rec = null;
+  var synth = window.speechSynthesis || null;
+  var voices = [];
+
+  // Ashoka-chakra style emblem
+  (function () {
+    var svg = $("chakra"), NS = "http://www.w3.org/2000/svg", s = "";
+    s += '<circle cx="32" cy="32" r="29" fill="none" stroke="#fff" stroke-width="3"/>';
+    for (var i = 0; i < 24; i++) {
+      var a = (i * 15) * Math.PI / 180;
+      s += '<line x1="' + (32 + 6 * Math.cos(a)).toFixed(2) + '" y1="' + (32 + 6 * Math.sin(a)).toFixed(2) +
+           '" x2="' + (32 + 27 * Math.cos(a)).toFixed(2) + '" y2="' + (32 + 27 * Math.sin(a)).toFixed(2) +
+           '" stroke="#fff" stroke-width="1.6"/>';
+    }
+    s += '<circle cx="32" cy="32" r="5" fill="#fff"/>';
+    svg.innerHTML = s;
+  })();
+
+  var SUGGEST = [
+    "प्रस्तावना में क्या लिखा है?",
+    "अनुच्छेद 21 क्या कहता है?",
+    "मौलिक अधिकार कितने हैं?",
+    "संविधान सभा के अध्यक्ष कौन थे?",
+    "डॉ. अंबेडकर का संविधान में क्या योगदान है?",
+    "केशवानंद भारती केस क्या था?"
+  ];
+  SUGGEST.forEach(function (t) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = t;
+    b.addEventListener("click", function () { ask(t); });
+    chips.appendChild(b);
+  });
+
+  function setStatus(t) { statusEl.textContent = t || ""; }
+  function toBottom() { log.scrollTop = log.scrollHeight; }
+
+  function addMsg(kind, text) {
+    if (hello) { hello.remove(); hello = null; }
+    var d = document.createElement("div");
+    d.className = "msg " + kind;
+    d.textContent = text;
+    log.appendChild(d);
+    toBottom();
+    return d;
+  }
+
+  /* ---------- speech out ---------- */
+  function loadVoices() { if (synth) voices = synth.getVoices() || []; }
+  if (synth) { loadVoices(); synth.onvoiceschanged = loadVoices; } else { speakChk.parentElement.hidden = true; }
+
+  function speak(text) {
+    if (!synth) return;
+    try {
+      synth.cancel();
+      var clean = text.replace(/[*_#`>]/g, "").replace(/\s+/g, " ").trim();
+      var lang = /[\u0900-\u097F]/.test(clean) ? "hi-IN" : "en-IN";
+      var u = new SpeechSynthesisUtterance(clean);
+      u.lang = lang; u.rate = 0.95;
+      var v = voices.filter(function (x) { return (x.lang || "").replace("_", "-").toLowerCase() === lang.toLowerCase(); })[0] ||
+              voices.filter(function (x) { return (x.lang || "").toLowerCase().indexOf(lang.slice(0, 2)) === 0; })[0];
+      if (v) u.voice = v;
+      u.onstart = function () { stopSpeak.hidden = false; };
+      u.onend = u.onerror = function () { stopSpeak.hidden = true; };
+      synth.speak(u);
+    } catch (e) {}
+  }
+  stopSpeak.addEventListener("click", function () { try { synth.cancel(); } catch (e) {} stopSpeak.hidden = true; });
+  speakChk.addEventListener("change", function () { if (!speakChk.checked && synth) { try { synth.cancel(); } catch (e) {} stopSpeak.hidden = true; } });
+
+  /* ---------- ask ---------- */
+  function errorText(code, status) {
+    if (status === 429 || code === "too_many_requests") return "अभी बहुत सवाल हो गए। थोड़ी देर बाद फिर कोशिश कीजिए।";
+    if (code === "server_not_configured") return "ऐप अभी पूरी तरह सेट नहीं है। साइट के मालिक को बताइए।";
+    return "जवाब नहीं आ सका। नेट जाँचकर फिर कोशिश कीजिए।";
+  }
+
+  async function ask(text) {
+    text = (text || "").trim();
+    if (busy || !text) return;
+    busy = true; send.disabled = true; q.value = ""; setStatus("");
+    if (synth) { try { synth.cancel(); } catch (e) {} }
+    addMsg("user", text);
+    turns.push({ role: "user", content: text });
+    var bubble = addMsg("bot", "");
+    bubble.innerHTML = '<span class="dots" aria-label="जवाब आ रहा है"><i></i><i></i><i></i></span>';
+    try {
+      var r = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: turns.slice(-8) })
+      });
+      var data = null;
+      try { data = await r.json(); } catch (e) {}
+      if (!r.ok || !data || !data.reply) throw { code: data && data.error, status: r.status };
+      bubble.textContent = data.reply;
+      turns.push({ role: "assistant", content: data.reply });
+      var rp = document.createElement("button");
+      rp.type = "button"; rp.className = "replay"; rp.textContent = "दोबारा सुनिए";
+      rp.addEventListener("click", function () { speak(data.reply); });
+      if (synth) { bubble.appendChild(document.createElement("br")); bubble.appendChild(rp); }
+      if (speakChk.checked) speak(data.reply);
+    } catch (e) {
+      turns.pop();
+      bubble.textContent = errorText(e && e.code, e && e.status);
+      bubble.classList.add("err");
+    } finally {
+      busy = false; send.disabled = false; toBottom();
+    }
+  }
+  form.addEventListener("submit", function (ev) { ev.preventDefault(); ask(q.value); });
+
+  /* ---------- speech in ---------- */
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (SR) {
+    mic.hidden = false; langWrap.hidden = false;
+    setStatus("माइक दबाइए और अपना सवाल बोलिए।");
+
+    mic.addEventListener("click", function () {
+      if (listening) { try { rec.stop(); } catch (e) {} return; }
+      if (synth) { try { synth.cancel(); } catch (e) {} }
+      rec = new SR();
+      rec.lang = langSel.value;
+      rec.interimResults = true;
+      rec.continuous = false;
+      var finalText = "";
+      rec.onstart = function () {
+        listening = true; mic.classList.add("live");
+        mic.setAttribute("aria-label", "रोकें"); setStatus("सुन रहा हूँ… बोलिए।");
+      };
+      rec.onresult = function (e) {
+        var interim = "";
+        for (var i = e.resultIndex; i < e.results.length; i++) {
+          var t = e.results[i][0].transcript;
+          if (e.results[i].isFinal) finalText += t; else interim += t;
+        }
+        q.value = (finalText + " " + interim).trim();
+      };
+      rec.onerror = function (e) {
+        var c = e.error;
+        if (c === "not-allowed" || c === "service-not-allowed") setStatus("माइक की अनुमति नहीं मिली। ब्राउज़र सेटिंग में माइक की अनुमति दीजिए, या लिखकर पूछिए।");
+        else if (c === "no-speech") setStatus("कुछ सुनाई नहीं दिया। फिर से माइक दबाइए।");
+        else if (c !== "aborted") setStatus("माइक में दिक्कत आई। लिखकर पूछिए।");
+      };
+      rec.onend = function () {
+        listening = false; mic.classList.remove("live");
+        mic.setAttribute("aria-label", "बोलना शुरू करें");
+        var said = q.value.trim();
+        if (said) { setStatus(""); ask(said); }
+      };
+      try { rec.start(); } catch (e) { setStatus("माइक चालू नहीं हो सका। लिखकर पूछिए।"); }
+    });
+  } else {
+    setStatus("इस ब्राउज़र में बोलकर पूछना नहीं चलता। Chrome में खोलिए, या लिखकर पूछिए।");
+  }
+})();
+</script>
+</body>
+</html>
